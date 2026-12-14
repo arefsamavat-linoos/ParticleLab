@@ -43,6 +43,7 @@ The browser sends a base64-encoded image and a `remove_bg` flag to `POST /api/pr
 ## Troubleshooting
 
 - If `py -3.12` fails, install Python 3.12 with its Windows launcher and reopen the terminal.
+- If PowerShell blocks `npm.ps1`, use `npm.cmd run setup` and `npm.cmd start`.
 - If port `8766` is already in use, close the existing process using the port or open the app if Particle Lab is already running.
 - If the first upload fails while loading models, check internet access and run `npm run models` to see the error in the terminal.
 - If the viewport reports a WebGL error, check that WebGL 2 and hardware acceleration are available in your browser.
