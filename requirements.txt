@@ -1,0 +1,6 @@
+# description: [logic] Lists the Python dependencies for local image preparation.
+rembg[cpu]==2.0.67
+transformers==4.57.1
+Pillow>=10.0
+numpy>=1.26
+torch>=2.6

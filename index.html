@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- description: [ui] Defines the Particle Lab workspace, image inputs, and playback controls. -->
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Particle Lab · Image to matter</title><link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body>
+<aside><header><span class="mark">✳</span><div><h1>PARTICLE LAB</h1><p>IMAGE → MATTER → IMAGE</p></div><span class="tag">LOCAL</span></header>
+<section><h2>01 / SOURCE IMAGES</h2><div class="sources"><label class="upload" id="cardA"><span>A · FIRST SUBJECT</span><img id="thumbA" hidden><b>＋</b><small>Choose image</small><input type="file" id="fileA" accept="image/*"></label><label class="upload" id="cardB"><span>B · NEXT SUBJECT</span><img id="thumbB" hidden><b>＋</b><small>Choose image</small><input type="file" id="fileB" accept="image/*"></label></div>
+<label class="check"><input type="checkbox" id="removeBg" checked> Remove background on upload</label><p class="hint" dir="rtl">دو عکس انتخاب کن. عمق و حذف پس‌زمینه روی همین سیستم پردازش می‌شود. برای PNG آماده، تیک بالا را بردار.</p>
+<div id="jobs"></div><div class="row"><button id="demo">Try sample forms</button><button id="resetCamera">Reset camera</button></div><div id="assets"></div></section>
+<section id="controls"><h2>02 / PARTICLE MATERIAL</h2>
+<label>Point budget <output id="countOut"></output><input id="count" type="range" min="30000" max="500000" step="10000" value="200000"></label>
+<label>Point size <output></output><input id="size" type="range" min="0.5" max="4" step="0.1" value="1.4"></label>
+<label>Depth <output></output><input id="depth" type="range" min="0" max="2" step="0.01" value="0.65"></label>
+<label>Surface drift <output></output><input id="drift" type="range" min="0" max="0.15" step="0.001" value="0.012"></label>
+<label>Shedding particles <output></output><input id="shed" type="range" min="0" max="0.5" step="0.01" value="0.1"></label>
+<label>Fall distance <output></output><input id="fall" type="range" min="0" max="4" step="0.05" value="1.3"></label>
+<label class="check"><input id="mono" type="checkbox"> Marble / monochrome</label>
+<h2>03 / TRANSITION & CAMERA</h2>
+<label>Scatter radius <output></output><input id="scatter" type="range" min="0.2" max="5" step="0.05" value="2.2"></label>
+<label>Transition seconds <output></output><input id="duration" type="range" min="1" max="12" step="0.1" value="5"></label>
+<label>Hold seconds <output></output><input id="hold" type="range" min="0" max="8" step="0.1" value="2"></label>
+<label>Camera travel <output></output><input id="cameraMotion" type="range" min="0" max="1" step="0.01" value="0.2"></label>
+<label>Camera mode <select id="cameraMode"><option value="orbit">Gentle orbit</option><option value="push">Push in / out</option><option value="manual">Manual only</option></select></label>
+<label>Backdrop <input id="background" type="color" value="#080a0e"></label>
+<div class="row"><button id="save">Save preset</button><button id="load">Load preset</button><input id="presetFile" type="file" accept=".json" hidden></div>
+<div class="row"><button id="ply">Export cloud .PLY</button><button id="snapshot">Save PNG</button></div><button class="wide" id="record">● Record one cycle · WebM</button><p class="hint">Drag: orbit · Wheel: zoom · Right drag: pan<br>Recording captures the viewport in real time.</p>
+</section><footer>Depth Anything V2 Small + U²-NetP + Three.js<br>Independent sandbox · no connection to Studio</footer></aside>
+<main><nav><span><i></i> EXPERIMENT 001 / PARTICLE MORPH</span><span id="stats">INITIALIZING</span></nav><div id="viewport"></div><div id="notice" role="status">Loading renderer…</div><div class="stage-caption"><span id="subjectLabel">SAMPLE FORMS</span><span>DEPTH / DISPERSION / REASSEMBLY</span></div><div class="transport"><button id="play" class="primary">❚❚ Pause</button><button id="restart">↺</button><div class="scrub"><div class="scrub-label"><span>A · FORMED</span><span>DISPERSE</span><span>B · FORMED</span></div><input id="progress" type="range" min="0" max="1" step="0.001" value="0"><div class="scrub-label"><span>TRANSITION</span><span id="progressText">0%</span></div></div><label class="check"><input id="loop" type="checkbox" checked> Loop</label></div></main><script type="module" src="app.js"></script></body></html>

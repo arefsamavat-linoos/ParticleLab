@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+models/
+cache/
+output/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*

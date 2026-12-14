@@ -1,0 +1,14 @@
+{
+  "name": "particle-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "setup.cmd",
+    "start": ".\\.venv\\Scripts\\python.exe server.py",
+    "models": ".\\.venv\\Scripts\\python.exe server.py --download",
+    "check": "node --check app.js && node --check engine.js && .\\.venv\\Scripts\\python.exe -m py_compile server.py"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}
